@@ -1,18 +1,17 @@
 """Clean hourly Solana paper bot benchmark (agent-fun/bars-replay/v1).
 
-Design notes
-------------
-Deliberately plain and auditable: one signal, one sizing rule, no
-overfitting knobs. An asset qualifies when its 12-hour return is positive
-and its 8-bar EMA sits above its 24-bar EMA; qualifiers are ranked by
-12-hour return over hourly volatility and the best four are held in equal
-weights capped at 24%. If nothing qualifies the book is cash, which is
-the whole point versus buy-and-hold over a 72-bar forward window.
-Rebalance every 6 bars behind a 5% band so fees stay a rounding error,
-8% stop-loss, exposure halved after an 8% equity drawdown, sells sent a
-bar before the buys they fund, and a late pace check so the 8-trade
-guardrail is met even in a flat tape. No clock, network or randomness:
-two runs on the same bars produce byte-identical replies.
+Strategy: deliberately plain and auditable — one signal, one sizing
+rule, no overfitting knobs. An asset qualifies when its 12-hour
+return is positive and its 8-bar EMA sits above its 24-bar EMA;
+qualifiers rank by 12-hour return over hourly volatility and the
+best four are held in equal weights capped at 24%. If nothing
+qualifies the book is cash, which is the whole point versus
+buy-and-hold over a 72-bar forward window. Rebalance every 6 bars
+behind a 5% band so fees stay a rounding error, 8% stop-loss,
+exposure halved after an 8% equity drawdown, sells sent a bar before
+the buys they fund, and a late pace check so the 8-trade guardrail
+is met even in a flat tape. No clock, network or randomness: two
+runs on the same bars produce byte-identical replies.
 """
 
 import json
